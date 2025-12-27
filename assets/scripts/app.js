@@ -42,6 +42,15 @@ function writeToLog(ev, val, monsterHealth, playerHealth) {
         finalPlayerHealth: playerHealth,
       };
       break;
+    case LOG_EVENT_PLAYER_STRONG_ATTACK:
+      logEntry = {
+        event: ev,
+        value: val,
+        target: 'Monster',
+        finalMonsterHealth: monsterHealth,
+        finalPlayerHealth: playerHealth,
+      };
+      break;
     case LOG_EVENT_MONSTER_ATTACK:
       logEntry = {
         event: ev,
@@ -207,7 +216,22 @@ function healPlayerHandler() {
 }
 
 function printLogHandler() {
-  console.log(battleLog);
+  // for (let i = 0; i < battleLog.length; i++) {
+  //   console.log(battleLog[i]);
+  // }
+  // for (const logEntry of battleLog) {
+  //   console.log(logEntry);
+  // }
+
+  let i = 0;
+  for (const logEntry of battleLog) {
+    console.log(`#${i}`);
+
+    for (key in logEntry) {
+      console.log(`${key} => ${logEntry[key]}`);
+    }
+    ++i;
+  }
 }
 
 attackBtn.addEventListener('click', attackHandler);
