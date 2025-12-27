@@ -216,40 +216,68 @@ function healPlayerHandler() {
 }
 
 function printLogHandler() {
-  //---
+  //------------------
   // for (let i = 0; i < battleLog.length; i++) {
   //   console.log(battleLog[i]);
   // }
-
-  //---
+  //------------------
   // for (const logEntry of battleLog) {
   //   console.log(logEntry);
   // }
-
-  //---
+  //------------------
   // let j = 0;
   // while (j < 10) {
   //   console.log(`----[${j}]----`);
   //   j++;
   // }
-
-  //---
+  //------------------
   // let j = 100;
   // do {
   //   console.log(`----[${j}]----`);
   //   j++;
   // } while (j < 10);
+  //------------------
+  // let i = 0;
+  // for (const logEntry of battleLog) {
+  //   console.log(`#${i}`);
+  //   for (key in logEntry) {
+  //     console.log(`${key} => ${logEntry[key]}`);
+  //   }
+  //   ++i;
+  // }
+  //------------------
+  // let i = 0;
+  // for (const logEntry of battleLog) {
+  //   console.log(`#${i}`);
+  //   for (key in logEntry) {
+  //     console.log(`${key} => ${logEntry[key]}`);
+  //     // break;
+  //   }
+  //   ++i;
+  //   break;
+  // }
+  //------------------
+  // for (let i = 0; i < 10; i++) {
+  //   if (i === 2 || i === 4) {
+  //     continue;
+  //   }
+  //   console.log(`-----[${i}]-----`);
+  // }
+  //------------------
+  let j = 0;
+  OUTERWHILE: do {
+    console.log(`---- OUTER:[${j}]----`);
 
-  //---
-  let i = 0;
-  for (const logEntry of battleLog) {
-    console.log(`#${i}`);
-
-    for (key in logEntry) {
-      console.log(`${key} => ${logEntry[key]}`);
+    INNERFOR: for (let i = 0; i < 5; i++) {
+      console.log(`---- INNER:[${i}]----`);
+      if (i === 3) {
+        break OUTERWHILE;
+        // continue OUTERWHILE; //DANGEROUS! WE CREATED AN INFINITE LOOP
+      }
     }
-    ++i;
-  }
+
+    j++;
+  } while (j < 5);
 }
 
 attackBtn.addEventListener('click', attackHandler);
