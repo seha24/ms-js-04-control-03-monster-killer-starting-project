@@ -216,13 +216,31 @@ function healPlayerHandler() {
 }
 
 function printLogHandler() {
+  //---
   // for (let i = 0; i < battleLog.length; i++) {
   //   console.log(battleLog[i]);
   // }
+
+  //---
   // for (const logEntry of battleLog) {
   //   console.log(logEntry);
   // }
 
+  //---
+  // let j = 0;
+  // while (j < 10) {
+  //   console.log(`----[${j}]----`);
+  //   j++;
+  // }
+
+  //---
+  // let j = 100;
+  // do {
+  //   console.log(`----[${j}]----`);
+  //   j++;
+  // } while (j < 10);
+
+  //---
   let i = 0;
   for (const logEntry of battleLog) {
     console.log(`#${i}`);
